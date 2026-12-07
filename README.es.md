@@ -1,59 +1,63 @@
-# Python Hello
+# Todo List — Command Line Application
 
-El boilerplate más básico para comenzar un proyecto en Python en 4Geeks. Inicia tu primer proyecto en Python desde cero.
+Español | [English](README.md)
 
-[![Abrir en GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/4GeeksAcademy/python-hello)
+Una pequeña aplicación interactiva de línea de comandos para gestionar una lista personal de tareas. Permite añadir, consultar y eliminar tareas, y conservarlas entre ejecuciones mediante un archivo CSV.
 
-## Primeros pasos
+## Funcionalidades
 
-### Opción 1: Codespaces o Dev Container (recomendado)
+- Añadir una tarea con un título no vacío.
+- Mostrar las tareas con sus posiciones numeradas.
+- Eliminar una tarea indicando su posición.
+- Guardar la lista actual o volver a cargarla cuando se desee.
+- Cargar automáticamente las tareas al iniciar y guardarlas al salir.
+- Gestionar opciones de menú y posiciones de tarea no válidas.
 
-Abre este repositorio en GitHub Codespaces (o en VS Code con la extensión Dev Containers). Todo se instala automáticamente:
+## Tecnologías
 
-- Python 3.15
-- [uv](https://docs.astral.sh/uv/), el gestor de paquetes y proyectos
-- La extensión 4Geeks Student y las extensiones de Python para VS Code
+- Python 3.15 o superior
+- Biblioteca estándar de Python: `csv`
+- [uv](https://docs.astral.sh/uv/) para gestionar el proyecto y su entorno de Python
 
-### Opción 2: Configuración local
+## Requisitos y configuración
 
-Asegúrate de tener Python 3.15 o superior instalado. Te recomendamos [instalar uv](https://docs.astral.sh/uv/getting-started/installation/), que también puede instalar Python por ti. Luego ejecuta:
-
-```bash
-$ uv sync
-```
-
-## ¿Qué hacer a continuación?
-
-Abre el archivo `main.py` y comienza a escribir tu código.
-
-Ejecuta tu código escribiendo el siguiente comando en tu terminal:
+Instala Python 3.15 o superior y [uv](https://docs.astral.sh/uv/getting-started/installation/). Desde el directorio del proyecto, sincroniza el entorno:
 
 ```bash
-$ uv run main.py
+uv sync
 ```
 
-Puedes crear e incluir tantos archivos de Python (también conocidos como módulos) como desees utilizando declaraciones `import`.
+La aplicación solo utiliza la biblioteca estándar de Python; no requiere paquetes externos en tiempo de ejecución.
 
-### Instalar paquetes
+## Ejecución
+
+Desde el directorio del proyecto, inicia la aplicación interactiva con:
 
 ```bash
-$ uv add requests
+uv run main.py
 ```
 
-Esto agrega el paquete a `pyproject.toml` y `uv.lock`, para que cualquiera que clone tu proyecto obtenga las mismas versiones con `uv sync`.
+Selecciona una opción del menú introduciendo su número:
 
-## Alternativa: usando pip
+1. **Añadir tarea**: introduce un título. Se rechazan los títulos vacíos.
+2. **Mostrar tareas**: muestra las tareas actuales con sus posiciones numeradas.
+3. **Eliminar tarea**: introduce la posición de la tarea que quieres eliminar. Debe ser válida.
+4. **Guardar tareas**: escribe la lista actual en `todos.csv`.
+5. **Cargar tareas**: reemplaza la lista en memoria por el contenido de `todos.csv`.
+6. **Salir**: guarda la lista actual y cierra la aplicación.
 
-Si prefieres no usar uv, puedes trabajar con las herramientas estándar `venv` y `pip`:
+## Persistencia de tareas
 
-```bash
-$ python3 -m venv .venv
-$ source .venv/bin/activate      # En Windows: .venv\Scripts\activate
-$ python3 main.py
-```
+Al iniciar, la aplicación lee `todos.csv` desde el directorio actual del proyecto. Cada fila del CSV almacena una tarea. La opción **Cargar tareas** vuelve a leer el archivo y reemplaza la lista que está en memoria. Las opciones **Guardar tareas** y **Salir** escriben la lista actual en el archivo, sustituyendo su contenido anterior. Si el archivo no existe al iniciar, la aplicación indica que no hay tareas guardadas; se crea la primera vez que se guardan tareas o se sale de la aplicación.
 
-Para instalar un paquete ejecuta `pip install requests`, y recuerda agregarlo a la lista `dependencies` en `pyproject.toml` para que tu proyecto lo registre.
+## Estructura del proyecto
 
-### Contribuidores
+- `main.py`: menú, operaciones de tareas y lectura y escritura del CSV.
+- `todos.csv`: lista de tareas persistida.
+- `pyproject.toml`: metadatos del proyecto y requisito de versión de Python.
+- `uv.lock`: estado bloqueado del entorno del proyecto.
+- `.python-version`: versión de Python seleccionada para el proyecto.
 
-Esta plantilla fue creada como parte de los [Recursos de Python de 4Geeks](https://4geeks.com/es/technology/python) para el aprendizaje en [4Geeks.com](https://4geeks.com) por [Alejandro Sanchez](https://twitter.com/alesanchezr) y [muchos otros contribuyentes](https://github.com/4GeeksAcademy/python-hello/graphs/contributors).
+## Validación funcional manual
+
+Se realizó una validación manual en un directorio temporal mediante la aplicación interactiva. La sesión comprobó la carga inicial, la visualización, el alta y la eliminación de una tarea, el guardado, la recarga y visualización de la lista guardada, y la salida con guardado. El archivo `todos.csv` del proyecto quedó intacto.

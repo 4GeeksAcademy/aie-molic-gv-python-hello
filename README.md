@@ -1,59 +1,63 @@
-# Python Hello
+# Todo List — Command Line Application
 
-The most basic boilerplate to start a Python project at 4Geeks: start your very first Python project from scratch.
+[Español](README.es.md) | English
 
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/4GeeksAcademy/python-hello)
+A small interactive command-line application for managing a personal list of tasks. It lets you add, view, and delete tasks, with CSV-based persistence between runs.
 
-## Getting started
+## Features
 
-### Option 1: Codespaces or Dev Container (recommended)
+- Add a task with a non-empty title.
+- Display tasks with their numbered positions.
+- Delete a task by its position.
+- Save the current task list or load it again on demand.
+- Load saved tasks automatically at startup and save them automatically when exiting.
+- Handle invalid menu choices and invalid task positions.
 
-Open this repository in GitHub Codespaces (or in VS Code with the Dev Containers extension). Everything is installed for you automatically:
+## Technologies
 
-- Python 3.15
-- [uv](https://docs.astral.sh/uv/), the package and project manager
-- The 4Geeks Student extension and the Python extensions for VS Code
+- Python 3.15 or newer
+- Python standard library: `csv`
+- [uv](https://docs.astral.sh/uv/) for Python project and environment management
 
-### Option 2: Local setup
+## Requirements and setup
 
-Make sure you have Python 3.15 or newer installed. We strongly recommend [installing uv](https://docs.astral.sh/uv/getting-started/installation/), which can also install Python for you. Then run:
-
-```bash
-$ uv sync
-```
-
-## What to do next?
-
-Open the `main.py` file and start writing your code.
-
-Execute your code by typing the following command on your terminal:
+Install Python 3.15 or newer and [uv](https://docs.astral.sh/uv/getting-started/installation/). From the project directory, synchronize the project environment:
 
 ```bash
-$ uv run main.py
+uv sync
 ```
 
-You can create and include as many Python files (a.k.a. modules) as you want using `import` statements.
+The application uses only the Python standard library; no third-party runtime packages are required.
 
-### Installing packages
+## Run
+
+From the project directory, start the interactive application with:
 
 ```bash
-$ uv add requests
+uv run main.py
 ```
 
-This adds the package to `pyproject.toml` and `uv.lock`, so anyone who clones your project gets the same versions with `uv sync`.
+Choose a menu option by entering its number:
 
-## Alternative: using pip
+1. **Add task**: enter a title. Empty titles are rejected.
+2. **Show tasks**: print the current tasks with numbered positions.
+3. **Delete task**: enter the position of the task to remove. The position must be valid.
+4. **Save tasks**: write the current list to `todos.csv`.
+5. **Load tasks**: replace the in-memory list with the contents of `todos.csv`.
+6. **Exit**: save the current list and close the application.
 
-If you prefer not to use uv, you can work with the standard `venv` and `pip` tools:
+## Task persistence
 
-```bash
-$ python3 -m venv .venv
-$ source .venv/bin/activate      # On Windows: .venv\Scripts\activate
-$ python3 main.py
-```
+The application reads `todos.csv` from the current project directory when it starts. Each CSV row stores one task. Choosing **Load tasks** reads the file again and replaces the current in-memory list. Choosing **Save tasks** or **Exit** writes the current list to the file, replacing its previous contents. If the file does not exist at startup, the application reports that no saved task file is available; it is created the first time tasks are saved or the application exits.
 
-To install a package, run `pip install requests`, and remember to add it to the `dependencies` list in `pyproject.toml` so your project keeps track of it.
+## Project structure
 
-### Contributors
+- `main.py`: menu, task operations, and CSV loading and saving.
+- `todos.csv`: persisted task list.
+- `pyproject.toml`: project metadata and Python version requirement.
+- `uv.lock`: locked project environment state.
+- `.python-version`: Python version selected for the project.
 
-This template was built as part of the [4Geeks Python Resources](https://4geeks.com/technology/python) for learning at [4Geeks.com](https://4geeks.com) by [Alejandro Sanchez](https://twitter.com/alesanchezr) and [many other contributors](https://github.com/4GeeksAcademy/python-hello/graphs/contributors).
+## Manual functional validation
+
+Manual validation was performed in an isolated temporary directory using the interactive application. The session checked startup loading, displaying tasks, adding and deleting a task, saving, reloading and displaying the saved list, and exiting with a save. The project's `todos.csv` was left unchanged.
